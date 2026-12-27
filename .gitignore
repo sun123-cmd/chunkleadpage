@@ -1,0 +1,16 @@
+# Never commit unencrypted source HTML, scripts, figures, or videos
+_src/
+/_src
+
+# OS & editor artifacts
+.DS_Store
+._*
+Thumbs.db
+*.swp
+*.swo
+
+# Python caches & local virtual environments
+__pycache__/
+*.pyc
+.venv/
+venv/
