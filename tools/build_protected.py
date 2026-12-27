@@ -655,9 +655,11 @@ def render_lock_screen_html(meta: Dict[str, object]) -> str:
 
       async function fetchEncryptedBundle() {{
         if (cachedBundleCipher) return cachedBundleCipher;
-        const cacheTag = encodeURIComponent((meta.salt_b64 || "").slice(0, 10));
+        const cacheTag = encodeURIComponent(
+          (meta.salt_b64 || "").slice(0, 8) + "_" + (meta.iv_b64 || "").slice(0, 8)
+        );
         const url = meta.bundle + (cacheTag ? "?v=" + cacheTag : "");
-        const resp = await fetch(url, {{ credentials: "same-origin" }});
+        const resp = await fetch(url, {{ credentials: "same-origin", cache: "no-cache" }});
         if (!resp.ok) {{
           throw new Error("BUNDLE_FETCH_FAILED_" + resp.status);
         }}
